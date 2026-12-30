@@ -737,7 +737,11 @@ pub fn prune(a: PruneArgs) {
 /// Resolve the CLI namespace in precedence order.
 fn resolve_namespace(namespace: Option<String>) -> String {
     namespace
-        .or_else(|| std::env::var("ARGO_NAMESPACE").ok().filter(|s| !s.is_empty()))
+        .or_else(|| {
+            std::env::var("ARGO_NAMESPACE")
+                .ok()
+                .filter(|s| !s.is_empty())
+        })
         .or_else(|| {
             AthenaConfig::try_load()
                 .unwrap_or_else(|e| die(&e))
